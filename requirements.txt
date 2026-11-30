@@ -1,0 +1,9 @@
+# Core runtime dependencies.
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+
+# Optional extras (diagnostics / Excel / YAML configs). Safe to install all of them.
+matplotlib>=3.7
+openpyxl>=3.1
+pyyaml>=6.0

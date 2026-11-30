@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signal-etl"
+version = "0.1.0"
+description = "Batch cleaning, denoising and feature extraction for sampled waveform exports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["signal-processing", "denoising", "etl", "pandas", "vibration"]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.7"]
+excel = ["openpyxl>=3.1"]
+yaml = ["pyyaml>=6.0"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+signal-etl = "signal_etl.cli:main"
+
+[tool.setuptools]
+packages = ["signal_etl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]

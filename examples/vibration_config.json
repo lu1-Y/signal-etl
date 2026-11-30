@@ -1,0 +1,28 @@
+{
+  "fallback_sample_rate": 2000.0,
+  "jobs": 4,
+  "cleaning": {
+    "missing_strategy": "interpolate",
+    "max_gap_samples": 32,
+    "outlier_method": "mad",
+    "outlier_window": 9,
+    "outlier_threshold": 6.0,
+    "detrend": "linear"
+  },
+  "filters": [
+    { "name": "median", "window": 5 },
+    { "name": "notch", "freq": 50.0, "q": 30.0 },
+    { "name": "butter_lowpass", "cutoff": 150.0, "order": 4 },
+    { "name": "savgol", "window": 15, "polyorder": 3 }
+  ],
+  "features": {
+    "welch_segments": 256,
+    "harmonics": 5
+  },
+  "report": {
+    "formats": ["csv", "markdown", "json"],
+    "save_series": true,
+    "plots": true,
+    "max_plots": 12
+  }
+}
