@@ -82,7 +82,7 @@ def test_filter_spec_rejects_empty_name_and_bad_params():
         FilterSpec(name="median", params=[("window", 5)])
 
 
-def test_load_config_reads_json_and_toml_files(tmp_path: Path):
+def test_load_config_reads_json_file(tmp_path: Path):
     json_path = tmp_path / "job.json"
     json_path.write_text(
         json.dumps({"jobs": 3, "filters": [{"name": "median", "window": 9}]}), encoding="utf-8"
@@ -91,6 +91,9 @@ def test_load_config_reads_json_and_toml_files(tmp_path: Path):
     assert config.jobs == 3
     assert config.filters[0].params == {"window": 9}
 
+
+def test_load_config_reads_toml_file(tmp_path: Path):
+    pytest.importorskip("tomllib", reason="tomllib needs Python >= 3.11")
     toml_path = tmp_path / "job.toml"
     toml_path.write_text('[cleaning]\nmissing_strategy = "zero"\n', encoding="utf-8")
     assert load_config(toml_path).cleaning.missing_strategy == "zero"

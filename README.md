@@ -119,8 +119,9 @@ median(window=5) → notch(50 Hz, Q=30) → butter_lowpass(150 Hz, order=4) → 
 
 ## 配置
 
-整批任务由一份 `PipelineConfig` 完整描述，可从 JSON / TOML / YAML 加载，便于进版本库评审；
-CLI 参数在其上做覆盖。示例见 [`examples/vibration_config.json`](examples/vibration_config.json)：
+整批任务由一份 `PipelineConfig` 完整描述，可从 JSON / TOML / YAML 加载（TOML 需 Python ≥ 3.11，
+YAML 需装 `pyyaml`），便于进版本库评审；CLI 参数在其上做覆盖。示例见
+[`examples/vibration_config.json`](examples/vibration_config.json)：
 
 ```bash
 python -m signal_etl run -i data/raw -o out --config examples/vibration_config.json
